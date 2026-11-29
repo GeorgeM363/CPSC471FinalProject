@@ -1,0 +1,36 @@
+<!-- Is a default page setup, uses blocks to put the unique content of each page -->
+
+<!DOCTYPE html>
+<!-- Loads static assets -->
+{% load static %} 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+            Django App
+        {% endblock%}
+    </title>
+     <!-- Using the templating engine -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+    <!-- Creates a navigation bar at the top to go to different pages -->
+    <nav> 
+        <a href="/">
+            <img class="logo" src="{% static 'images/Voluntool_logo.jpg' %}" alt="Logo">
+        </a> |
+        <a href="/about">About</a> |
+        <a href="{% url 'posts:list' %}">Posts</a> |
+        <a href="{% url 'users:login' %}">Login</a> |
+        <a href="{% url 'users:register' %}">Register</a>
+    </nav>
+    <main>
+        {% block content%}
+
+        {% endblock%}
+    </main>
+</body>
+</html>

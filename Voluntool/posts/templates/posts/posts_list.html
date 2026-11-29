@@ -1,0 +1,24 @@
+ {% extends 'layout.html' %} <!-- This file inherits the layout from layout.html -->
+
+{% block title %}
+    Posts
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Posts</h1>
+        <!-- For loop to display all the posts -->
+        {% for post in posts %}
+            <article class="post">
+                <h2> <!-- Creates a link to each post -->
+                    <a href="{% url 'posts:page' slug=post.slug %}"> <!-- The href passes page and slug to post_page function in views.py -->
+                        {{ post.title }}
+                    </a>
+                </h2>
+                <p>{{ post.date }}</p>
+                <p>{{ post.subtitle }}</p>
+            </article>
+
+        {% endfor %}
+    </section>
+{% endblock %}
