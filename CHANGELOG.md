@@ -17,3 +17,6 @@ Added requirements.txt to keep track of dependencies needed
 Created users app, user models, and user templates
 Migrated login and register pages inside user app
 
+Nov 29th:
+Finished user registration
+Need to add login features, and storing in MySQL database
