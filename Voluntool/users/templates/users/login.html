@@ -7,4 +7,9 @@
 
 {% block content %}
     <h1>Login</h1>
+    <form class="form-with-validation" action="/users/login/" method="post">
+        {% csrf_token %} <!-- Cross-site-request-forgery token-->
+        {{ form }}
+        <button class="form-submit">Submit</button>
+    </form> 
 {% endblock %}
