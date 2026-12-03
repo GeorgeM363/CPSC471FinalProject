@@ -25,7 +25,13 @@
         <a href="/about">About</a> |
         <a href="{% url 'posts:list' %}">Posts</a> |
         <a href="{% url 'users:login' %}">Login</a> |
-        <a href="{% url 'users:register' %}">Register</a>
+        <a href="{% url 'users:register' %}">Register</a> |
+        <form action="{% url 'users:logout' %}" method="post" style="display: inline">
+            {% csrf_token %}
+            <button type="submit">
+                Log Out
+            </button> <!--logout submitted via POST, not link-->
+        </form>
     </nav>
     <main>
         {% block content%}
