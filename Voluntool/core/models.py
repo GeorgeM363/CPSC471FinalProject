@@ -101,6 +101,9 @@ class Organizer(models.Model):
         managed = False
         db_table = 'ORGANIZER'
 
+    def __str__(self):
+        return f"{self.company_name}"
+
 
 class Picks(models.Model):
     pk = models.CompositePrimaryKey('volunteer', 'shift_id', 'event_id')
@@ -150,6 +153,9 @@ class User(models.Model):
         managed = False
         db_table = 'USER'
 
+    def __str__(self):
+        return f"{self.first_name} {self.last_name} ({self.email})"
+
 
 class Views(models.Model):
     pk = models.CompositePrimaryKey('volunteer', 'posting')
@@ -167,3 +173,7 @@ class Volunteer(models.Model):
     class Meta:
         managed = False
         db_table = 'VOLUNTEER'
+
+    def __str__(self):
+        return f"{self.user.first_name} {self.user.last_name}"
+

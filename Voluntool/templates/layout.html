@@ -19,19 +19,32 @@
 <body>
     <!-- Creates a navigation bar at the top to go to different pages -->
     <nav> 
-        <a href="/">
-            <img class="logo" src="{% static 'images/Voluntool_logo.jpg' %}" alt="Logo">
-        </a> |
-        <a href="/about">About</a> |
-        <a href="{% url 'posts:list' %}">Posts</a> |
-        <a href="{% url 'users:login' %}">Login</a> |
-        <a href="{% url 'users:register' %}">Register</a> |
-        <form action="{% url 'users:logout' %}" method="post" style="display: inline">
-            {% csrf_token %}
-            <button type="submit">
-                Log Out
-            </button> <!--logout submitted via POST, not link-->
-        </form>
+        <div class="nav-left">
+            <a href="/">
+                <img class="logo" src="{% static 'images/Voluntool_logo.jpg' %}" alt="Logo">
+            </a> |
+            <a href="/about">About</a> |
+            <a href="{% url 'posts:list' %}">Posts</a>
+        </div>
+
+
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+            <span>{{ display_name }}</span> <!--user info in top right-->
+            <form action="{% url 'users:logout' %}" method="post" style="display: inline">
+                {% csrf_token %}
+                <button type="submit">
+                    Log Out
+                </button> <!--logout submitted via POST, not link-->
+            </form>
+
+            {% else %}
+                <a href="{% url 'users:login' %}">Login</a> |
+                <a href="{% url 'users:register' %}">Register</a>
+            {% endif %}
+
+        </div>
+    
     </nav>
     <main>
         {% block content%}

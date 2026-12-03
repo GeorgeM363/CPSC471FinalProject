@@ -56,7 +56,7 @@ def register(request):
                     )
 
             auth_login(request, auth_user) # log the user in after signing up
-            return redirect("users:signedin") # redirect to login success page
+            return redirect("users:signed_in") # redirect to login success page
     else:
         form = RoleSignUpForm() # show a blank form when the page is first loaded
     return render(request, 'users/register.html', {'form':form})
