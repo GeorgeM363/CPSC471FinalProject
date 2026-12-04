@@ -21,4 +21,16 @@
 
         {% endfor %}
     </section>
+
+    {% if user.is_authenticated and is_organizer %}
+        <div>
+            <a href="{% url 'posts:post_create' %}" class="button">Create New Post</a>
+        </div>
+    {% endif %}
+
+    <p>
+        user: {{ user }} |
+        auth: {{ user.is_authenticated }} |
+        organizer: {{ user.is_organizer }}
+    </p>
 {% endblock %}

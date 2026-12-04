@@ -9,6 +9,12 @@ class User(models.Model):
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
 
+    @property
+    def is_organizer(self):
+        return hasattr(self, "organizer")
+    @property
+    def is_volunteer(self):
+        return hasattr(self, "volunteer")
 class Volunteer(models.Model):
     #OneToOneField method adds _id suffix to user
     user = models.OneToOneField(
