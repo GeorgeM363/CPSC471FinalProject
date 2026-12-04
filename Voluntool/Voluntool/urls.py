@@ -27,7 +27,9 @@ urlpatterns = [
     #Include to look in posts app for url
     path('posts/', include('posts.urls')),
     path('users/', include('users.urls')),
-    path('calendar/', include('event_calendar.urls'))
+    path('calendar/', include('event_calendar.urls')),
+    path('events/', include('core.urls')),
+    
 ]
 
 #Used static and settings import to add the path to images to urlpatterns

@@ -145,3 +145,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+# send people to our login page when they need to be logged in
+LOGIN_URL = 'users:login'

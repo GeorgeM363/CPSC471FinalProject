@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+
+{% block title %}Events{% endblock %}
+
+{% block content %}
+    <!-- only organizers get the button to make events (is_organizer comes from  users/context_processors.py) -->
+    {% if is_organizer %}
+        <a href="{% url 'core:create_event' %}"><button>Create New Event</button></a>
+    {% endif %}
+
+    <!-- volunteers see the shifts they signed up for at the top -->
+    {% if is_volunteer %}
+        <h1>My Shifts</h1>
+        {% for shift in my_shifts %}
+            <p>{{ shift.event.title }}: {{ shift.start_time }} to {{ shift.end_time }}</p>
+        {% empty %}
+            <p>You haven't signed up for any shifts yet.</p>
+        {% endfor %}
+    {% endif %}
+
+    <h1>Events</h1>
+    {% for e in events %}
+        <article class="post">
+            <h2>{{ e.title }}</h2>
+            <p>{{ e.creator.company_name }} | {{ e.start_date }} to {{ e.end_date }}</p>
+        </article>
+    {% empty %}
+        <p>No events yet.</p>
+    {% endfor %}
+{% endblock %}
