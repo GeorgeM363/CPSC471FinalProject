@@ -33,3 +33,8 @@ Added checks in users/views.py to check for duplicate usernames and emails durin
 Dec 4th: (Alex)
 Added Calendar page using JavaScript FullCalender library to display postings and a volunteer's own shifts if they're logged in. Accessible via navbar
 TODO: attach urls to calendar items to direct to postings
+
+Dec 4th: (Saarim)
+Added PickShift and DropShift stored procedures through core migration 0002, so run "python manage.py migrate core" after pulling.
+Added events page in the core app. Organizers can create events (EVENT, MANAGES_EVENT). Volunteers see the shifts they signed up for at the top of the page.
+Added Events link to navbar and set LOGIN_URL so pages that need login redirect to our login page.
