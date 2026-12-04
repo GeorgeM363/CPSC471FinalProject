@@ -27,5 +27,5 @@ Users log in just using a username and password (username is not saved to the My
 Added log out button to navbar.
 
 Dece 3rd: (George)
-Created button in posts_list page that links to post_create page. Only available to organizers that are logged in.
+Created button in posts_list page that links to a default post_create page. Only available to organizers that are logged in.
 Added checks in users/views.py to check for duplicate usernames and emails during registration

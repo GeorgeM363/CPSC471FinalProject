@@ -5,6 +5,17 @@
 {% endblock %}
 
 {% block content %}
+    <!-- Button to create new posts, only available to organizers -->
+    {% if user.is_authenticated and is_organizer %}
+        <div>
+            <a href="{% url 'posts:post_create' %}" >
+                <button type="submit">
+                    Create New Post
+                </button>
+            </a>
+        </div>
+    {% endif %}
+
     <section>
         <h1>Posts</h1>
         <!-- For loop to display all the posts -->
@@ -22,15 +33,6 @@
         {% endfor %}
     </section>
 
-    {% if user.is_authenticated and is_organizer %}
-        <div>
-            <a href="{% url 'posts:post_create' %}" class="button">Create New Post</a>
-        </div>
-    {% endif %}
+    
 
-    <p>
-        user: {{ user }} |
-        auth: {{ user.is_authenticated }} |
-        organizer: {{ user.is_organizer }}
-    </p>
 {% endblock %}
