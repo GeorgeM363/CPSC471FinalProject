@@ -33,15 +33,17 @@ def calendar_events(request):
         if volunteer:
 
             # check if this user signed up for any shifts (user "picked" a shift)
+            # Select Picks row with matching volunteer id
             for pick in Picks.objects.filter(volunteer=volunteer):
 
-                # get the shift with the matching event and shift id for whatever shift the volunteer picked
+                # get the Shift with the matching event id and shift id for whatever shift the volunteer picked
+                # foreign key in Picks to Shift
                 shift = Shift.objects.select_related("event").filter(
                     shift_id=pick.shift_id,
                     event_id=pick.event_id
                 ).first()
 
-                # if this shift exists, add it to the calendar
+                # if this Shift exists, add it to the calendar
                 if shift:
                     put.append({
                         "title": f"My Shift: {shift.event.title}",
