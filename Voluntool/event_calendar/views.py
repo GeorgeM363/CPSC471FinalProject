@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.http import JsonResponse # need to return Http response object to display stuff in calendar
 
-from core.models import Posting, Volunteer, Organizer, Picks, Shift
+from core.models import Posting, Event, Volunteer, Organizer, Picks, Shift
 
 # Create your views here.
 
@@ -13,15 +13,28 @@ def show_calendar(request):
 def calendar_events(request):
     put = []
 
+    # put all posting deadlines in the calendar
     for p in Posting.objects.all():
-        # TODO: figure out how to put url to redirect to posting url when clicking on the event in the calendar
+        # TODO: url to post
 
-        # get all postings and put them in the calendar
+        # get all postings and put their deadlines in the calendar
         put.append({
-            "title": f"Event - {p.title}",
-            "start": p.start_date.isoformat(),
-            "end": p.end_date.isoformat(),
-            "color": "#44B78B", # set colour for postings
+            "title": f"DEADLINE - {p.title}",
+            "start": p.end_date.isoformat(), # the deadline? 
+            "color": "#ff0000", # set colour for deadline for posting
+            # "url": url,
+        })
+
+    # put all event dates in the calendar
+    for e in Event.objects.all():
+        #TODO: url to event?? or post???
+
+        # get all events and put them in the calendar
+        put.append({
+            "title": f"EVENT - {e.title}",
+            "start": e.start_date.isoformat(),
+            "end": e.end_date.isoformat(),
+            "color": "#44B78B",  # set colour for event
             # "url": url,
         })
 
