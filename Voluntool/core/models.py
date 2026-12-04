@@ -32,8 +32,8 @@ class Event(models.Model):
     event_id = models.IntegerField(db_column='Event_ID', primary_key=True)  # Field name made lowercase.
     title = models.CharField(db_column='Title', max_length=40)  # Field name made lowercase.
     description = models.CharField(db_column='Description', max_length=300, blank=True, null=True)  # Field name made lowercase.
-    start_date = models.DateField(db_column='Start_Date')  # Field name made lowercase.
-    end_date = models.DateField(db_column='End_Date')  # Field name made lowercase.
+    start_date = models.DateTimeField(db_column='Start_Date')  # Field name made lowercase.
+    end_date = models.DateTimeField(db_column='End_Date')  # Field name made lowercase.
 
     class Meta:
         managed = False
@@ -122,8 +122,8 @@ class Posting(models.Model):
     title = models.CharField(db_column='Title', max_length=40)  # Field name made lowercase.
     category = models.CharField(db_column='Category', max_length=20, blank=True, null=True)  # Field name made lowercase.
     description = models.CharField(db_column='Description', max_length=300, blank=True, null=True)  # Field name made lowercase.
-    start_date = models.DateField(db_column='Start_Date')  # Field name made lowercase.
-    end_date = models.DateField(db_column='End_Date')  # Field name made lowercase.
+    start_date = models.DateTimeField(db_column='Start_Date')  # Field name made lowercase.
+    end_date = models.DateTimeField(db_column='End_Date')  # Field name made lowercase.
 
     class Meta:
         managed = False

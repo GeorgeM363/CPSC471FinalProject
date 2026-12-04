@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'posts',
     'users',
     'core',
+    'event_calendar',
 ]
 
 MIDDLEWARE = [

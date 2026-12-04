@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+<!--Calendar uses the FullCalendar JavaScript library
+taken from: https://fullcalendar.io/docs/vanilla-js -->
+
+{% block content %}
+<h2>Calendar</h2>   
+
+    <!-- STANDARD JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/all/global.js"></script>
+
+    <!-- THEME JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/monarch/global.js"></script>
+
+    <!-- STYLESHEETS -->
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/skeleton.css' rel='stylesheet' />
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/monarch/theme.css' rel='stylesheet' />
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/monarch/palettes/purple.css' rel='stylesheet' />
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const calendarEl = document.getElementById("calendar");
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: "dayGridMonth",
+          headerToolbar: {
+            start: 'prev,next today',
+            center: 'title',
+            end: 'dayGridMonth,timeGridWeek,timeGridDay'
+          },
+          events: '/calendar/events/'
+        });
+        calendar.render();
+      });
+    </script>
+
+  <body>
+    <div id="calendar" style="max-width: 800px; margin: 10px auto"></div>
+  </body>
+
+{% endblock %}

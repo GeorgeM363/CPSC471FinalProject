@@ -29,3 +29,7 @@ Added log out button to navbar.
 Dece 3rd: (George)
 Created button in posts_list page that links to a default post_create page. Only available to organizers that are logged in.
 Added checks in users/views.py to check for duplicate usernames and emails during registration
+
+Dec 4th: (Alex)
+Added Calendar page using JavaScript FullCalender library to display postings and a volunteer's own shifts if they're logged in. Accessible via navbar
+TODO: attach urls to calendar items to direct to postings
