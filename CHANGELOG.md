@@ -41,3 +41,4 @@ Added Events link to navbar and set LOGIN_URL so pages that need login redirect 
 Added event detail page that shows an event and its shifts. Organizers can add shifts to their own events (SHIFT). Shift ids are counted per event since SHIFT is a weak entity. Event titles on the events page now link to their event page.
 Volunteers can sign up for and cancel shifts on the event page using the PickShift and DropShift stored procedures (PICKS).
 Calendar events and shifts now link to their event page.
+Added MarkAttendance stored procedure through core migration 0003. It updates a volunteer's attendance for a shift if they already have a record, otherwise it makes a new ATTENDANCE_RECORD row.
