@@ -1,7 +1,7 @@
 from django import forms
-from .models import Post
+from .models import Forum
 
-class PostForm(forms.ModelForm):
+class ForumForm(forms.ModelForm):
     class Meta:
-        model = Post
-        fields = ["title", "subtitle", "body", "slug"]
+        model = Forum
+        fields = ["permissions", "forum_id", "creator", "title"]

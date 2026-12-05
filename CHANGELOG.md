@@ -42,3 +42,8 @@ Added event detail page that shows an event and its shifts. Organizers can add s
 Volunteers can sign up for and cancel shifts on the event page using the PickShift and DropShift stored procedures (PICKS).
 Calendar events and shifts now link to their event page.
 Added MarkAttendance stored procedure through core migration 0003. It updates a volunteer's attendance for a shift if they already have a record, otherwise it makes a new ATTENDANCE_RECORD row.
+
+Dec 5th:
+(George)
+
+Added forum creating during event creation, uses same ID number to associate them together

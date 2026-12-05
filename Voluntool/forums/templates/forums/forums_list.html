@@ -22,14 +22,20 @@
         {% for forum in forums %}
             <article class="post">
                 <h2> <!-- Creates a link to each post -->
-                    <a href="{% url 'forums:page' slug=forum.slug %}"> <!-- The href passes page and slug to post_page function in views.py -->
-                        {{ forum.title }}
+                    <a href="{% url 'forums:page' pk=forum.pk %}"> <!-- The href passes page and slug to post_page function in views.py -->
+                        {{ forum.event.title|default:"Forum" }} <!-- Title of the associated event-->
                     </a>
                 </h2>
-                <p>{{ forum.date }}</p>
-                <p>{{ forum.subtitle }}</p>
+                <p>Created by: {{ forum.creator.user.first_name }} {{ forum.creator.user.last_name }}</p>
+                <p>Who can post: {{ forum.get_permissions_display }}</p>
             </article>
-
+            </article>
+        {% empty %}
+            {% if user.is_authenticated and is_volunteer %} 
+                <p>You aren't a part of any forums yet.</p>
+            {% else %}
+                <p>No forums created yet.</p>
+            {% endif %}
         {% endfor %}
     </section>
 

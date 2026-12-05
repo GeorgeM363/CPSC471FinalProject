@@ -3,6 +3,10 @@ from django.contrib.auth.decorators import login_required
 from django.db import connection, transaction
 from django.db.models import Max
 
+from django.http import HttpResponseForbidden
+from core.models import Organizer
+from forums.models import Forum
+
 from .models import Organizer, Volunteer, Event, ManagesEvent, Shift, Picks
 from .forms import EventForm, ShiftForm
 
@@ -39,20 +43,23 @@ def event_list(request):
 def create_event(request):
     organizer = get_organizer(request)
     if not organizer:
-        return redirect('core:event_list')  # volunteers can't make events
+        return HttpResponseForbidden("Only organizers can create events.")  # volunteers can't make events
 
     if request.method == 'POST':
         form = EventForm(request.POST)
         if form.is_valid():
             data = form.cleaned_data
 
-            # EVENT doesn't auto increment so find the biggest id and add 1
-            biggest = Event.objects.aggregate(Max('event_id'))['event_id__max'] or 0
+            # Find the giggest id across both tables to the new id is free in each
+            # Forum and Event share ID to connect them
+            biggest_event = Event.objects.aggregate(Max('event_id'))['event_id__max'] or 0
+            biggest_forum = Forum.objects.aggregate(Max('forum_id'))['forum_id__max'] or 0
+            new_id = max(biggest_event, biggest_forum) + 1
 
             # both inserts happen together or not at all
             with transaction.atomic():
                 event = Event.objects.create(
-                    event_id=biggest + 1,
+                    event_id=new_id,
                     creator=organizer,
                     title=data['title'],
                     description=data['description'],
@@ -62,6 +69,11 @@ def create_event(request):
                 # link the organizer to the event in MANAGES_EVENT
                 ManagesEvent.objects.create(organizer=organizer, event=event)
 
+                Forum.objects.create(
+                    forum_id=new_id,
+                    creator=organizer,
+                    permissions=Forum.Permissions.EVERYONE,
+                )
             return redirect('core:event_detail', event_id=event.event_id)
     else:
         form = EventForm()

@@ -43,7 +43,7 @@ class Event(models.Model):
 class Forum(models.Model):
     creator = models.ForeignKey('Organizer', models.DB_CASCADE, db_column='Creator_ID')  # Field name made lowercase.
     permissions = models.CharField(db_column='Permissions', max_length=10)  # Field name made lowercase.
-    forum_id = models.IntegerField(db_column='Forum_ID', primary_key=True)  # Field name made lowercase.
+    forum_id = models.AutoField(db_column='Forum_ID', primary_key=True)  # Field name made lowercase.
 
     class Meta:
         managed = False
