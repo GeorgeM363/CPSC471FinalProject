@@ -62,8 +62,57 @@ def create_event(request):
                 # link the organizer to the event in MANAGES_EVENT
                 ManagesEvent.objects.create(organizer=organizer, event=event)
 
-            return redirect('core:event_list')
+            return redirect('core:event_detail', event_id=event.event_id)
     else:
         form = EventForm()
 
     return render(request, 'core/event_create.html', {'form': form})
+
+# one event and all its shifts
+@login_required
+def event_detail(request, event_id):
+    event = get_object_or_404(Event, event_id=event_id)
+    shifts = Shift.objects.filter(event=event).order_by('start_time')
+
+    organizer = get_organizer(request)
+    volunteer = get_volunteer(request)
+    # only the organizer who made this event can add shifts
+    is_owner = organizer is not None and event.creator == organizer
+
+    # shift ids this volunteer already picked, so the page shows cancel instead of sign Up
+    picked = []
+    if volunteer:
+        picked = list(Picks.objects.filter(volunteer=volunteer, event_id=event_id)
+        .values_list('shift_id', flat=True))
+
+    return render(request, 'core/event_detail.html', {
+        'event': event,
+        'shifts': shifts,
+        'is_owner':is_owner,
+        'volunteer': volunteer,
+        'picked':picked,
+        'shift_form':ShiftForm(),
+    })
+
+
+# organizer adds a shift to their event
+@login_required
+def add_shift(request, event_id):
+    event = get_object_or_404(Event, event_id=event_id)
+    organizer = get_organizer(request)
+    # only the owner can add shifts, and only by submitting the form
+    if event.creator != organizer or request.method != 'POST':
+        return redirect('core:event_detail', event_id=event_id)
+
+    form = ShiftForm(request.POST)
+    if form.is_valid():
+        # shift is a weak entity so its id only has to be unique inside this event
+        biggest = Shift.objects.filter(event=event).aggregate(Max('shift_id'))['shift_id__max'] or 0
+        Shift.objects.create(
+            shift_id=biggest + 1,
+            event=event,
+            start_time=form.cleaned_data['start_time'],
+            end_time=form.cleaned_data['end_time'],
+        )
+
+    return redirect('core:event_detail', event_id=event_id)

@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ event.title }}</h1>
+    <p>Hosted by {{ event.creator.company_name }}</p>
+    <p>{{ event.start_date }} to {{ event.end_date }}</p>
+    <p>{{ event.description }}</p>
+
+    <h2>Shifts</h2>
+    {% for shift in shifts %}
+        <div class="post">
+            <p>{{ shift.start_time }} to {{ shift.end_time }}</p>
+        </div>
+    {% empty %}
+        <p>No shifts yet.</p>
+    {% endfor %}
+
+    <!-- only the organizer who made the event sees this-->
+    {% if is_owner %}
+        <h2>Add a Shift</h2>
+        <form method="post" action="{% url 'core:add_shift' event.event_id %}">
+            {% csrf_token %}
+            {{ shift_form.as_p }}
+            <button type="submit">Add Shift</button>
+        </form>
+    {% endif %}
+{% endblock %}

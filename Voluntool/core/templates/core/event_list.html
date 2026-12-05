@@ -12,7 +12,10 @@
     {% if is_volunteer %}
         <h1>My Shifts</h1>
         {% for shift in my_shifts %}
-            <p>{{ shift.event.title }}: {{ shift.start_time }} to {{ shift.end_time }}</p>
+            <p>
+                <a href="{% url 'core:event_detail' shift.event.event_id %}">{{ shift.event.title }}</a>:
+                {{ shift.start_time }} to {{ shift.end_time }}
+            </p>
         {% empty %}
             <p>You haven't signed up for any shifts yet.</p>
         {% endfor %}
@@ -21,7 +24,7 @@
     <h1>Events</h1>
     {% for e in events %}
         <article class="post">
-            <h2>{{ e.title }}</h2>
+            <h2><a href="{% url 'core:event_detail' e.event_id %}">{{ e.title }}</a></h2>
             <p>{{ e.creator.company_name }} | {{ e.start_date }} to {{ e.end_date }}</p>
         </article>
     {% empty %}
