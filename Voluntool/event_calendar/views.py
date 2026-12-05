@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.http import JsonResponse # need to return Http response object to display stuff in calendar
-
+from django.urls import reverse # to make the link to an event page
 from core.models import Posting, Event, Volunteer, Organizer, Picks, Shift
 
 # Create your views here.
@@ -27,7 +27,6 @@ def calendar_events(request):
 
     # put all event dates in the calendar
     for e in Event.objects.all():
-        #TODO: url to event?? or post???
 
         # get all events and put them in the calendar
         put.append({
@@ -35,7 +34,7 @@ def calendar_events(request):
             "start": e.start_date.isoformat(),
             "end": e.end_date.isoformat(),
             "color": "#44B78B",  # set colour for event
-            # "url": url,
+            "url": reverse('core:event_detail', args=[e.event_id]),
         })
 
     # if a user is currently logged in and viewing the calendar, show their shifts in the calendar
@@ -63,7 +62,7 @@ def calendar_events(request):
                         "start": shift.start_time.isoformat(),
                         "end": shift.end_time.isoformat(),
                         "color": "#198754",  # set colour for shifts
-                        # "url": url,
+                        "url": reverse('core:event_detail', args=[shift.event.event_id]),
                     })
 
 
