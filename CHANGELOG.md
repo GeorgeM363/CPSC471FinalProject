@@ -39,3 +39,4 @@ Added PickShift and DropShift stored procedures through core migration 0002, so 
 Added events page in the core app. Organizers can create events (EVENT, MANAGES_EVENT). Volunteers see the shifts they signed up for at the top of the page.
 Added Events link to navbar and set LOGIN_URL so pages that need login redirect to our login page.
 Added event detail page that shows an event and its shifts. Organizers can add shifts to their own events (SHIFT). Shift ids are counted per event since SHIFT is a weak entity. Event titles on the events page now link to their event page.
+Volunteers can sign up for and cancel shifts on the event page using the PickShift and DropShift stored procedures (PICKS).

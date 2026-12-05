@@ -8,4 +8,6 @@ urlpatterns = [
     path('new/', views.create_event, name='create_event'),
     path('<int:event_id>/', views.event_detail, name='event_detail'),
     path('<int:event_id>/add_shift/', views.add_shift, name='add_shift'),
+    path('<int:event_id>/pick/<int:shift_id>/', views.pick_shift, name='pick_shift'),
+    path('<int:event_id>/drop/<int:shift_id>/', views.drop_shift, name='drop_shift'),
 ]

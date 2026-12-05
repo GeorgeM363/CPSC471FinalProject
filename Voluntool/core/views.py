@@ -116,3 +116,26 @@ def add_shift(request, event_id):
         )
 
     return redirect('core:event_detail', event_id=event_id)
+
+# volunteer signs up for a shift
+@login_required
+def pick_shift(request, event_id, shift_id):
+    volunteer = get_volunteer(request)
+
+    if volunteer and request.method == 'POST':
+        # calls the PickShift stored procedure in MySQL
+        with connection.cursor() as cursor:
+            cursor.callproc('PickShift', [volunteer.user_id, shift_id, event_id])
+
+    return redirect('core:event_detail', event_id=event_id)
+
+# volunteer cancels a shift
+@login_required
+def drop_shift(request, event_id, shift_id):
+    volunteer = get_volunteer(request)
+    if volunteer and request.method == 'POST':
+        # calls the DropShift stored procedure in MySQL
+        with connection.cursor() as cursor:
+            cursor.callproc('DropShift', [volunteer.user_id, shift_id, event_id])
+
+    return redirect('core:event_detail', event_id=event_id)
