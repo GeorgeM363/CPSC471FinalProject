@@ -4,9 +4,9 @@
 
 {% block content %}
     <h1>Create a New Event</h1>
-    <form method="post">
+    <form class="form-with-validation" method="post">
         {% csrf_token %}
-        {{ form.as_p }}
+        {{ form }}
         <button type="submit">Create Event</button>
     </form>
 {% endblock %}

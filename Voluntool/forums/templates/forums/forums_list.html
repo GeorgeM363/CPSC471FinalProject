@@ -1,33 +1,33 @@
  {% extends 'layout.html' %} <!-- This file inherits the layout from layout.html -->
 
 {% block title %}
-    Posts
+    Forums
 {% endblock %}
 
 {% block content %}
-    <!-- Button to create new posts, only available to organizers -->
+    <!-- Button to create new forums, only available to organizers -->
     {% if user.is_authenticated and is_organizer %}
         <div>
-            <a href="{% url 'posts:post_create' %}" >
+            <a href="{% url 'forums:create' %}" >
                 <button type="submit">
-                    Create New Post
+                    Create New Forum
                 </button>
             </a>
         </div>
     {% endif %}
 
     <section>
-        <h1>Posts</h1>
-        <!-- For loop to display all the posts -->
-        {% for post in posts %}
+        <h1>Forums</h1>
+        <!-- For loop to display all the forums -->
+        {% for forum in forums %}
             <article class="post">
                 <h2> <!-- Creates a link to each post -->
-                    <a href="{% url 'posts:page' slug=post.slug %}"> <!-- The href passes page and slug to post_page function in views.py -->
-                        {{ post.title }}
+                    <a href="{% url 'forums:page' slug=forum.slug %}"> <!-- The href passes page and slug to post_page function in views.py -->
+                        {{ forum.title }}
                     </a>
                 </h2>
-                <p>{{ post.date }}</p>
-                <p>{{ post.subtitle }}</p>
+                <p>{{ forum.date }}</p>
+                <p>{{ forum.subtitle }}</p>
             </article>
 
         {% endfor %}

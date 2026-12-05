@@ -1,15 +1,15 @@
 {% extends 'layout.html' %} <!-- This file inherits the layout from layout.html -->
 
 {% block title %}
-    {{ post.title }}
+    {{ forum.title }}
 {% endblock %}
 
 {% block content %}
     <section>
-        <h1>{{ post.title }}</h1>
-        <p>{{ post.subtitle }}</p>
-        <p>{{ post.date }}</p>
-        <p>{{ post.body }}</p>
+        <h1>{{ forum.title }}</h1>
+        <p>{{ forum.subtitle }}</p>
+        <p>{{ forum.date }}</p>
+        <p>{{ forum.body }}</p>
     </section>
 
 {% endblock %}

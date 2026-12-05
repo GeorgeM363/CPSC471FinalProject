@@ -25,7 +25,7 @@ urlpatterns = [
     path('', views.homepage),
     path('about/', views.about),
     #Include to look in posts app for url
-    path('posts/', include('posts.urls')),
+    path('forums/', include('forums.urls')),
     path('users/', include('users.urls')),
     path('calendar/', include('event_calendar.urls')),
     path('events/', include('core.urls')),
