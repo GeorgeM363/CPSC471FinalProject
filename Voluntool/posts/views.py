@@ -3,6 +3,7 @@ from django.http import HttpResponseForbidden
 from django.shortcuts import redirect, render
 from core.models import Organizer
 from .forms import PostForm
+from .models import Post
 
 
 
