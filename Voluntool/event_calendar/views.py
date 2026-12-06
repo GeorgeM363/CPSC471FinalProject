@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.http import JsonResponse # need to return Http response object to display stuff in calendar
 from django.urls import reverse # to make the link to an event page
 from core.models import Posting, Event, Volunteer, Organizer, Picks, Shift
+from datetime import timedelta
 
 # Create your views here.
 
@@ -28,11 +29,14 @@ def calendar_events(request):
     # put all event dates in the calendar
     for e in Event.objects.all():
 
+        # workaround for FullCalendar's exclusive end date behaviour
+        end = e.end_date + timedelta(days=1)
+
         # get all events and put them in the calendar
         put.append({
             "title": f"EVENT - {e.title}",
             "start": e.start_date.isoformat(),
-            "end": e.end_date.isoformat(),
+            "end": end.isoformat(),
             "color": "#44B78B",  # set colour for event
             "url": reverse('core:event_detail', args=[e.event_id]),
         })
@@ -64,20 +68,5 @@ def calendar_events(request):
                         "color": "#198754",  # set colour for shifts
                         "url": reverse('core:event_detail', args=[shift.event.event_id]),
                     })
-
-
-    # test data (date)
-    put.append({
-        "title": 'Testing w/o time',
-        "start": '2026-12-04',
-        "end": '2026-12-09',
-    })
-
-    # test data (datetime)
-    put.append({
-        "title": 'Testing with time',
-        "start": '2026-12-04T14:30:00',
-        'end': '2026-12-04T18:30:00',
-    })
 
     return JsonResponse(put, safe=False) # calendar items converted to JSON
