@@ -21,9 +21,10 @@ def forums_page(request, pk):
     core_user = CoreUser.objects.get(pk=request.user.id)
     is_org = Organizer.objects.filter(user_id=request.user.id).exists()
 
-    # Defined here: True if everyone may post, or if the user is an organizer
+    # True if everyone may post, or if the user is an organizer
     can_post = forum.permissions == Forum.Permissions.EVERYONE or is_org
-
+    # True if user is the owner of the forum
+    is_owner = is_org and forum.creator_id == request.user.id
     if request.method == "POST":
         if not can_post:
             return HttpResponseForbidden("Only organizers can post in this forum.")
@@ -43,6 +44,7 @@ def forums_page(request, pk):
         "chat": chat,
         "form": form,
         "can_post": can_post,    # passed to the template here
+        "is_owner": is_owner,
     })
 
 @login_required
@@ -63,3 +65,23 @@ def forums_create(request):
     else:
         form = ForumForm()
     return render(request, "forums/forums_create.html", {"form": form})
+
+from django.views.decorators.http import require_POST
+
+@login_required
+@require_POST
+def forum_toggle_permissions(request, pk):
+    forum = get_object_or_404(Forum, pk=pk)
+    organizer = Organizer.objects.filter(user_id=request.user.id).first()
+
+    # Only the organizer who created this forum may change it
+    if organizer is None or forum.creator_id != organizer.pk:
+        return HttpResponseForbidden("Only the forum's organizer can change permissions.")
+
+    if forum.permissions == Forum.Permissions.EVERYONE:
+        forum.permissions = Forum.Permissions.ORGANIZERS
+    else:
+        forum.permissions = Forum.Permissions.EVERYONE
+    forum.save(update_fields=["permissions"])
+
+    return redirect("forums:page", pk=pk)
