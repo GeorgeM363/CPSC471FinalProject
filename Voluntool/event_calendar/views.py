@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.http import JsonResponse # need to return Http response object to display stuff in calendar
 from django.urls import reverse # to make the link to an event page
-from core.models import Posting, Event, Volunteer, Organizer, Picks, Shift
+from core.models import Event, Volunteer, Organizer, Picks, Shift, ManagesEvent
 from datetime import timedelta
 
 # Create your views here.
@@ -50,11 +50,30 @@ def calendar_events(request):
                 # if this Shift exists, add it to the calendar
                 if shift:
                     put.append({
-                        "title": f"My Shift: {shift.event.title}",
+                        "title": f"SHIFT - {shift.event.title}",
                         "start": shift.start_time.isoformat(),
                         "end": shift.end_time.isoformat(),
                         "color": "#198754",  # set colour for shifts
                         "url": reverse('core:event_detail', args=[shift.event.event_id]),
                     })
+
+        # check if the user is an organizer by getting their id
+        organizer = Organizer.objects.filter(user_id=request.user.id).first()
+        if organizer:
+
+            # loop through each event this organizer manages
+            for managed in ManagesEvent.objects.filter(organizer=organizer):
+
+                # get all the shifts belonging to this managed event and add it to the calendar
+                for shift in Shift.objects.select_related("event").filter(event_id=managed.event_id):
+                    put.append({
+                        "title": f"SHIFT - {shift.event.title}",
+                        "start": shift.start_time.isoformat(),
+                        "end": shift.end_time.isoformat(),
+                        "color": "#0D6EFD",
+                        "type": "managed_shift",
+                        "url": reverse('core:event_detail', args=[shift.event.event_id]),
+                    })
+
 
     return JsonResponse(put, safe=False) # calendar items converted to JSON
