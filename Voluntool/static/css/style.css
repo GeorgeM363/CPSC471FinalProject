@@ -9,6 +9,7 @@ body {
     background-color: black;
     color: whitesmoke;
     font-size: 3rem;
+    font-family: 'poppins', sans-serif;
 }
 
 nav {
@@ -109,4 +110,37 @@ a:hover {
 .logo {
     width: 100px;
     height: auto;
+}
+
+/* Forum chat section */
+.chat {
+    display: flex;
+    flex-flow: column;
+    width: 400px;
+    height: 600px;
+    margin-top: 1rem;
+    border: 1px solid #44B78B;
+}
+
+.message-list {
+    flex: 1;                 /* Takes all the space above the input */
+    overflow-y: auto;        /* Scrolls when messages pile up */
+    padding: 0.5rem;
+}
+
+.input-container {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+}
+
+.message-input {
+    flex: 1;
+    font-size: 1rem;
+    padding: 0.25rem;
+}
+
+.send-button {
+    font-size: 1rem;
+    padding: 0.25rem 0.75rem;
 }

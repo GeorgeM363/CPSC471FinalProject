@@ -2,12 +2,15 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.db import connection, transaction
 from django.db.models import Max
+from django.utils import timezone
 
 from django.http import HttpResponseForbidden
 from core.models import Organizer
-from forums.models import Forum
+from forums.models import Forum, Message
+from forums.forms import MessageForm
 
-from .models import Organizer, Volunteer, Event, ManagesEvent, Shift, Picks
+
+from .models import Organizer, Volunteer, Event, ManagesEvent, Shift, Picks, User
 from .forms import EventForm, ShiftForm
 
 
@@ -151,3 +154,30 @@ def drop_shift(request, event_id, shift_id):
             cursor.callproc('DropShift', [volunteer.user_id, shift_id, event_id])
 
     return redirect('core:event_detail', event_id=event_id)
+
+@login_required
+def message_send(request, pk):
+    forum = get_object_or_404(Forum, pk=pk)
+    core_user = User.objects.get(pk=request.user.id)
+    is_org = Organizer.objects.filter(user_id=request.user.id).exists()
+
+    # Same permissions rule as the forum page
+    if forum.permissions != Forum.Permissions.EVERYONE and not is_org:
+        return HttpResponseForbidden("Only organizers can post in this forum.")
+    
+    if request.method == "POST":
+        form = MessageForm(request.POST)
+        if form.is_valid():
+            with transaction.atomic():
+                Message.objects.create(
+                    forum=forum,
+                    sender=core_user,
+                    content=form.cleaned_data["content"],
+                    time_stamp=timezone.now(),
+                )
+        else:
+            print("FORM ERRORS:", form.errors)
+    else:
+        print("REQUEST WAS NOT POST")
+        
+    return redirect("forums:page", pk=pk)

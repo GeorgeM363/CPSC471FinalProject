@@ -1,6 +1,6 @@
 from django.db import models
 from django.db import models, transaction
-from core.models import Event
+from core.models import Event, User
 
 # Forums for volunteer opportunities
 class Forum(models.Model):
@@ -45,8 +45,14 @@ class Forum(models.Model):
 
 # Messages in forums
 class Message(models.Model):
-    time_stamp = models.DateTimeField(auto_now_add=True)
-    sender_id = models.IntegerField()
-    forum_id = models.IntegerField()
-    content = models.CharField(max_length = 300)
+    pk = models.CompositePrimaryKey("forum_id", "time_stamp")
+    forum = models.ForeignKey(Forum, on_delete=models.DB_CASCADE, db_column="Forum_ID", related_name="messages")
+    sender = models.ForeignKey(User, on_delete=models.DB_CASCADE, db_column="Sender_ID", related_name="sent_messages")
+    content = models.CharField(max_length=300, db_column="Contents")
+    time_stamp = models.DateTimeField(auto_now_add=True, db_column="Timestamp")
+
+    class Meta:
+        db_table = "MESSAGE"
+        managed = False
+        ordering = ["time_stamp"]
 
