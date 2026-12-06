@@ -14,18 +14,6 @@ def show_calendar(request):
 def calendar_events(request):
     put = []
 
-    # put all posting deadlines in the calendar
-    for p in Posting.objects.all():
-        # TODO: url to post
-
-        # get all postings and put their deadlines in the calendar
-        put.append({
-            "title": f"DEADLINE - {p.title}",
-            "start": p.end_date.isoformat(), # the deadline? 
-            "color": "#ff0000", # set colour for deadline for posting
-            # "url": url,
-        })
-
     # put all event dates in the calendar
     for e in Event.objects.all():
 
