@@ -21,6 +21,7 @@ taken from: https://fullcalendar.io/docs/vanilla-js -->
       document.addEventListener("DOMContentLoaded", function () {
         const calendarEl = document.getElementById("calendar");
         const calendar = new FullCalendar.Calendar(calendarEl, {
+          timeZone: 'UTC',
           initialView: "dayGridMonth",
           headerToolbar: {
             start: 'prev,next today',
