@@ -29,8 +29,11 @@
         <div class="message-list">
             {% for m in chat %}
                 <div class="message">
-                    <p>{{ m.sender.first_name }} {{ m.sender.last_name }} {{ m.time_stamp }}</p>
+                    <p>
+                        {{ m.sender.first_name }} {{ m.sender.last_name }}
+                        <span class="timestamp">{{ m.time_stamp }}</spans>
                     <p>{{ m.content|linebreaksbr }}</p>
+                    </p>
                 </div>
             {% empty %}
                 <p>No messages yet.</p>

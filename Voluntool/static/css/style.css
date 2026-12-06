@@ -122,6 +122,16 @@ a:hover {
     border: 1px solid #44B78B;
 }
 
+.message {
+    margin-bottom: 1rem;
+}
+
+.timestamp {
+    color: #9ca3af;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+}
+
 .message-list {
     flex: 1;                 /* Takes all the space above the input */
     overflow-y: auto;        /* Scrolls when messages pile up */

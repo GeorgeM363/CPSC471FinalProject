@@ -47,3 +47,6 @@ Dec 5th:
 (George)
 
 Added forum creating during event creation, uses same ID number to associate them together
+Added forum_page where different users can chat to each other,
+Added Message class to forums, saved with sender_id and timestamp.
+Added permissions toggling for owners in their forums
