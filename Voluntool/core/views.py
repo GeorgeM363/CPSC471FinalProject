@@ -38,7 +38,7 @@ def event_list(request):
             if shift:
                 my_shifts.append(shift)
 
-    return render(request, 'core/event_list.html', {'events': events, 'my_shifts': my_shifts})
+    return render(request, 'core/event_list.html', {'events': events, 'my_shifts': my_shifts, 'my_shift_titles': {shift.event.title for shift in my_shifts}})
 
 
 # organizer makes a new event
