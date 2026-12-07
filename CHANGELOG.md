@@ -61,3 +61,4 @@ Dec 7th: (Saarim)
 Added My Events page for organizers that lists their events with the number of shifts and sign ups, plus a link to each event's forum.
 Added attendance page for each shift. The organizer who made the event clicks Present/Absent for each volunteer who signed up, which calls the MarkAttendance stored procedure and saves 'attended' or 'did not attend' (ATTENDANCE_RECORD).
 Added My History page for volunteers that shows their past shifts and their attendance status.
+Added My Events (organizers) and My History (volunteers) links to the navbar.
