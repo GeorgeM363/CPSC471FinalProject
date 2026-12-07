@@ -56,3 +56,6 @@ Dec 6th:
 Users can now only view forums of events they signed up for, organizers can only view forums of events they created.
 
 Added link in every forum for its associated event page.
+
+Dec 7th: (Saarim)
+Added My Events page for organizers that lists their events with the number of shifts and sign ups, plus a link to each event's forum.

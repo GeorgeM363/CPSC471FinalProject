@@ -181,3 +181,20 @@ def message_send(request, pk):
         print("REQUEST WAS NOT POST")
         
     return redirect("forums:page", pk=pk)
+
+# organizer's page with their own events
+@login_required
+def my_events(request):
+    organizer = get_organizer(request)
+    if not organizer:
+        return redirect('core:event_list')  # only organizers have this page
+    # for each event, count the shifts and how many sign ups it has so far
+    event_rows = []
+    for e in Event.objects.filter(creator=organizer).order_by('start_date'):
+        event_rows.append({
+            'event': e,
+            'shift_count': Shift.objects.filter(event=e).count(),
+            'signups': Picks.objects.filter(event_id=e.event_id).count(),
+        })
+
+    return render(request, 'core/my_events.html', {'event_rows': event_rows})

@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+
+{% block title %}My Events{% endblock %}
+{% block content %}
+    <h1>My Events</h1>
+    <a href="{% url 'core:create_event' %}"><button>Create New Event</button></a>
+
+    {% for row in event_rows %}
+        <article class="post">
+            <h2><a href="{% url 'core:event_detail' row.event.event_id %}">{{ row.event.title }}</a></h2>
+            <p>{{ row.event.start_date }} to {{ row.event.end_date }}</p>
+            <p>{{ row.shift_count }} shift(s) | {{ row.signups }} sign up(s)</p>
+            <!-- each events forum has the same id as the event -->
+            <a href="{% url 'forums:page' row.event.event_id %}">Go to Forum</a>
+        </article>
+    {% empty %}
+        <p>You haven't made any events yet.</p>
+    {% endfor %}
+{% endblock %}
