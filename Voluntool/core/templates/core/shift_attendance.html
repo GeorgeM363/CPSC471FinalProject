@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+
+{% block title %}Attendance{% endblock %}
+{% block content %}
+    <h1>Attendance: {{ event.title }}</h1>
+    <p>Shift: {{ shift.start_time }} to {{ shift.end_time }}</p>
+    <a href="{% url 'core:event_detail' event.event_id %}">Back to event</a>
+
+    {% for row in rows %}
+        <div class="post">
+            <p>{{ row.volunteer.user.first_name }} {{ row.volunteer.user.last_name }}: <b>{{ row.status }}</b></p>
+
+            <!-- buttons say Present/Absent but send the values the database allows -->
+            <form method="post" action="{% url 'core:mark_attendance' event.event_id shift.shift_id row.volunteer.user_id %}">
+                {% csrf_token %}
+                <button type="submit" name="status" value="attended">Present</button>
+                <button type="submit" name="status" value="did not attend">Absent</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>No one has signed up for this shift yet.</p>
+    {% endfor %}
+{% endblock %}

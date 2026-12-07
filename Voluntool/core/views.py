@@ -10,7 +10,7 @@ from forums.models import Forum, Message
 from forums.forms import MessageForm
 
 
-from .models import Organizer, Volunteer, Event, ManagesEvent, Shift, Picks, User
+from .models import Organizer, Volunteer, Event, ManagesEvent, Shift, Picks, User, AttendanceRecord
 from .forms import EventForm, ShiftForm
 
 
@@ -198,3 +198,48 @@ def my_events(request):
         })
 
     return render(request, 'core/my_events.html', {'event_rows': event_rows})
+# organizer sees who signed up for a shift and marks if they attended
+@login_required
+def shift_attendance(request, event_id, shift_id):
+    event = get_object_or_404(Event, event_id=event_id)
+
+    # only the organizer who made the event can take attendance
+    if event.creator != get_organizer(request):
+        return redirect('core:event_detail', event_id=event_id)
+
+    shift = get_object_or_404(Shift, shift_id=shift_id, event=event)
+
+    # everyone who picked this shift, plus their status if it's already been marked
+    rows = []
+    for pick in Picks.objects.filter(event_id=event_id, shift_id=shift_id).select_related('volunteer__user'):
+        record = AttendanceRecord.objects.filter(
+            volunteer=pick.volunteer, event_id=event_id, shift_id=shift_id
+        ).first()
+        rows.append({
+            'volunteer': pick.volunteer,
+            'status': record.status if record else 'not marked',
+        })
+
+    return render(request, 'core/shift_attendance.html', {'event': event, 'shift': shift, 'rows': rows})
+
+
+# saves attended/did not attend for one volunteer
+@login_required
+def mark_attendance(request, event_id, shift_id, volunteer_id):
+    event = get_object_or_404(Event, event_id=event_id)
+
+    if event.creator == get_organizer(request) and request.method == 'POST':
+        status = request.POST.get('status')
+
+        # only mark them if they actually signed up for this shift
+        signed_up = Picks.objects.filter(
+            volunteer_id=volunteer_id, event_id=event_id, shift_id=shift_id
+        ).exists()
+
+        # these are the only two values the Status ENUM in ATTENDANCE_RECORD allows
+        if status in ('attended', 'did not attend') and signed_up:
+            # calls the MarkAttendance stored procedure in MySQL
+            with connection.cursor() as cursor:
+                cursor.callproc('MarkAttendance', [volunteer_id, shift_id, event_id, status])
+
+    return redirect('core:shift_attendance', event_id=event_id, shift_id=shift_id)

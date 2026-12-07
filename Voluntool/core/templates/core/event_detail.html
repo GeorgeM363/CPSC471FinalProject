@@ -12,6 +12,10 @@
     {% for shift in shifts %}
     <div class="post">
         <p>{{ shift.start_time }} to {{ shift.end_time }}</p>
+        <!-- organizer can take attendance for each shift -->
+        {% if is_owner %}
+            <a href="{% url 'core:shift_attendance' event.event_id shift.shift_id %}">Take Attendance</a>
+        {% endif %}
 
         <!-- volunteers can sign up, or cancel if they already signed up -->
         {% if volunteer %}
