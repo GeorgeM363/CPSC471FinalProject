@@ -13,4 +13,5 @@ urlpatterns = [
     path('mine/', views.my_events, name='my_events'),
     path('<int:event_id>/shift/<int:shift_id>/attendance/', views.shift_attendance, name='shift_attendance'),
     path('<int:event_id>/shift/<int:shift_id>/attendance/<int:volunteer_id>/', views.mark_attendance, name='mark_attendance'),
+    path('history/', views.my_history, name='my_history'),
 ]

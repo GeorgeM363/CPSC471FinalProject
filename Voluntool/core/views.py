@@ -243,3 +243,31 @@ def mark_attendance(request, event_id, shift_id, volunteer_id):
                 cursor.callproc('MarkAttendance', [volunteer_id, shift_id, event_id, status])
 
     return redirect('core:shift_attendance', event_id=event_id, shift_id=shift_id)
+
+
+#volunteers past shifts and whether they attended
+@login_required
+def my_history(request):
+    volunteer = get_volunteer(request)
+    if not volunteer:
+        return redirect('core:event_list')  #only volunteers have a history
+    now = timezone.now()
+    rows = []
+    for pick in Picks.objects.filter(volunteer=volunteer):
+        # only shifts that already ended count as history
+        shift = Shift.objects.select_related('event').filter(
+            shift_id=pick.shift_id, event_id=pick.event_id, end_time__lt=now
+        ).first()
+
+        if shift:
+            record = AttendanceRecord.objects.filter(
+                volunteer=volunteer, shift_id=pick.shift_id, event_id=pick.event_id
+            ).first()
+            rows.append({
+                'shift': shift,
+                'status': record.status if record else 'not marked',
+            })
+
+    # most recent shifts at the top
+    rows.sort(key=lambda r: r['shift'].start_time, reverse=True)
+    return render(request, 'core/my_history.html', {'rows': rows})
