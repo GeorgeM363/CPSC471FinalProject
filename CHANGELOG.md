@@ -50,3 +50,9 @@ Added forum creating during event creation, uses same ID number to associate the
 Added forum_page where different users can chat to each other,
 Added Message class to forums, saved with sender_id and timestamp.
 Added permissions toggling for owners in their forums
+
+Dec 6th:
+(George)
+Users can now only view forums of events they signed up for, organizers can only view forums of events they created.
+
+Added link in every forum for its associated event page.
