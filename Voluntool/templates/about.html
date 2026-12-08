@@ -1,14 +1,41 @@
- <!-- This file inherits the layout from layout.html -->
+<!-- This file inherits the layout from layout.html -->
 {% extends 'layout.html' %}
 
-{% block title %}
-    About
-{% endblock %}
+{% block title %}About{% endblock %}
 
 {% block content %}
-    <h1>About us</h1>
-    <h2>Voluntool is a centralized online platform that addresses the communication and planning challenges volunteer organizations face. 
-        By consolidating scattered communication channels into one place, 
-        it lets organizations create and host events and forums, 
-        while individual volunteers can join and participate in them. </h2>
+    <div class="hero">
+        <h1>About Voluntool</h1>
+        <p>
+            Volunteer organizations usually manage sign ups through scattered social media posts, group chats and spreadsheets.
+            Voluntool puts everything in one place: organizations host events and forums, and volunteers join and take part in them.
+        </p>
+    </div>
+
+    <h2>How it works</h2>
+
+    <!-- two cards side by side (stacks on phones) -->
+    <div class="about-grid">
+        <div class="post">
+            <h3>For Organizers</h3>
+            <ul>
+                <li>Create events and add shifts</li>
+                <li>See who signed up for each shift</li>
+                <li>Take attendance after a shift</li>
+                <li>Chat with volunteers in each event's forum</li>
+            </ul>
+        </div>
+
+        <div class="post">
+            <h3>For Volunteers</h3>
+            <ul>
+                <li>Browse events and sign up for shifts</li>
+                <li>See your shifts on the calendar</li>
+                <li>Talk with organizers in event forums</li>
+                <li>Check your volunteer history</li>
+            </ul>
+        </div>
+    </div>
+
+    
 {% endblock %}

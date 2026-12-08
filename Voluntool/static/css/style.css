@@ -280,3 +280,27 @@ button.secondary {
     color: #007a3f;
     border: 2px solid #007a3f;
 }
+/* two cards side by side on the about page */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.about-grid h3 {
+    color: #007a3f;
+    margin-bottom: 0.5rem;
+}
+
+/* bullet points inside the cards */
+.about-grid ul {
+    margin-left: 1.25rem;
+    line-height: 1.8;
+}
+
+/* stack the cards on phones */
+@media (max-width: 600px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
