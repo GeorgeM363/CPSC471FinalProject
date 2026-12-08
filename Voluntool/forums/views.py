@@ -39,10 +39,29 @@ def forums_page(request, pk):
     forum = get_object_or_404(Forum, pk=pk)
     core_user = CoreUser.objects.get(pk=request.user.id)
     is_org = Organizer.objects.filter(user_id=request.user.id).exists()
+    is_vol = Volunteer.objects.filter(user_id=request.user.id).exists()
+
+    # Can view if user is an organizer that is part of the creator's company, which includes the creator
+    if is_org:
+        organizer = Organizer.objects.filter(user_id=request.user.id).first()
+        allowed = organizer.company_name == forum.creator.company_name
+    # Can view if user is a volunteer that signed up for the associated event
+    elif is_vol:
+        allowed = Picks.objects.filter(
+            volunteer_id=request.user.id, event_id=forum.pk).exists()
+    else:
+        allowed = False
+
+    if not allowed:
+        return HttpResponseForbidden("You don't have access to this page.")
+            
 
     # True if everyone may post, or if the user is an organizer
     can_post = forum.permissions == Forum.Permissions.EVERYONE or is_org
     # True if user is the owner of the forum
+
+
+
     is_owner = is_org and forum.creator_id == request.user.id
     if request.method == "POST":
         if not can_post:
