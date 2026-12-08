@@ -1,13 +1,23 @@
- <!-- This file inherits the layout from layout.html -->
+<!-- This file inherits the layout from layout.html -->
 {% extends 'layout.html' %}
 
-<!-- Loading is not inherited -->
-{% load static %} 
-
-{% block title %}
-    Home
-{% endblock %}
+{% block title %}Home{% endblock %}
 
 {% block content %}
-    <h2>Welcome to Voluntool</h2>
+    <div class="hero">
+        <h1>Welcome to Voluntool</h1>
+        <p>One place for organizations to post events and shifts, and for volunteers to sign up, chat and track their hours.</p>
+
+        <!-- different buttons depending on who is logged in -->
+        {% if is_organizer %}
+            <a href="{% url 'core:my_events' %}"><button>My Events</button></a>
+            <a href="{% url 'core:create_event' %}"><button>Create an Event</button></a>
+        {% elif is_volunteer %}
+            <a href="{% url 'core:event_list' %}"><button>Find Events</button></a>
+            <a href="{% url 'core:my_history' %}"><button>My History</button></a>
+        {% else %}
+            <a href="{% url 'users:register' %}"><button>Get Started</button></a>
+            <a href="{% url 'users:login' %}"><button class="secondary">Log In</button></a>
+        {% endif %}
+    </div>
 {% endblock %}

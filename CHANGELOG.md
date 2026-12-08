@@ -85,3 +85,4 @@ Dec 8th: (Saarim)
 Styled buttons, form fields and the event/shift cards (.post) so the whole site looks consistent.
 Made the layout mobile friendly: navbar stacks on small screens and the forum chat fits the phone width.
 Limited page width on big screens and made h2 smaller than h1.
+Redid the home page with a welcome section and buttons that change depending on if you're logged out, a volunteer, or an organizer.

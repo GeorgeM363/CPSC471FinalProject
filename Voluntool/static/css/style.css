@@ -259,3 +259,24 @@ form p {
         height: 70vh;
     }
 }
+/* big welcome box on the home page */
+.hero {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.hero p {
+    margin: 1rem auto 1.5rem;
+    max-width: 500px;
+}
+
+.hero button {
+    margin: 0.25rem;
+}
+
+/* outlined button for less important actions */
+button.secondary {
+    background-color: white;
+    color: #007a3f;
+    border: 2px solid #007a3f;
+}
