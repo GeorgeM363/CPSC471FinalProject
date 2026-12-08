@@ -124,7 +124,8 @@ a:hover {
 .chat {
     display: flex;
     flex-flow: column;
-    width: 400px;
+    width: 100%;
+    max-width: 600px;
     height: 600px;
     margin-top: 1rem;
     background-color: #ffffff;
@@ -165,4 +166,96 @@ a:hover {
     background-color: #007a3f;
     color: white;
     border: none;
+}
+/*  general layout */
+
+/* keep pages from stretching too wide on big screens */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* h2 smaller than h1 so pages have a clear title */
+h2 {
+    font-size: 1.4rem;
+    margin: 1rem 0 0.5rem;
+}
+
+/*  cards (events, shifts, history)  */
+
+/* every template already uses class="post" for each item */
+.post {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 0.75rem 0;
+}
+
+/*  buttons  */
+
+/* style every button the same so the site looks consistent */
+button {
+    background-color: #007a3f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/*  forms  */
+/* inputs from {{ form.as_p }} on create event, add shift, login, register */
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.5rem;
+    margin-top: 0.25rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+/* radio buttons (volunteer/organizer) shouldn't stretch full width */
+input[type="radio"] {
+    width: auto;
+}
+
+form p {
+    margin-bottom: 1rem;
+}
+
+/*phones  */
+
+@media (max-width: 600px) {
+    /* stack the navbar instead of running off the screen */
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .nav-left,
+    .nav-right {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    /* forum chat fits the phone screen */
+    .chat {
+        width: 100%;
+        height: 70vh;
+    }
 }

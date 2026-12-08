@@ -80,3 +80,8 @@ Added link to forum within event page for everyone and volunteers' "my history" 
 Added a restriction from creating events before today's date or creating shifts outside of the event date window for organizers.
 Added a restriction from adding shifts when the event window has passed for organizers.
 Changed colour scheme in UI to match the logo.
+
+Dec 8th: (Saarim)
+Styled buttons, form fields and the event/shift cards (.post) so the whole site looks consistent.
+Made the layout mobile friendly: navbar stacks on small screens and the forum chat fits the phone width.
+Limited page width on big screens and made h2 smaller than h1.
