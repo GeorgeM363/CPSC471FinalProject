@@ -11,7 +11,7 @@
             <p>{{ row.event.start_date }} to {{ row.event.end_date }}</p>
             <p>{{ row.shift_count }} shift(s) | {{ row.signups }} sign up(s)</p>
             <!-- each events forum has the same id as the event -->
-            <a href="{% url 'forums:page' row.event.event_id %}">Go to Forum</a>
+            <p><a href="{% url 'forums:page' row.event.event_id %}">Go to Event Forum</a></p>
         </article>
     {% empty %}
         <p>You haven't made any events yet.</p>

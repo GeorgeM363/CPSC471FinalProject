@@ -8,6 +8,10 @@
     <p>{{ event.start_date }} to {{ event.end_date }}</p>
     <p>{{ event.description }}</p>
 
+    {% if picked or is_owner %}
+        <p><a href="{% url 'forums:page' event.event_id %}">Go to Event Forum</a></p>
+    {% endif %}
+
     <h2>Shifts</h2>
     {% for shift in shifts %}
     <div class="post">

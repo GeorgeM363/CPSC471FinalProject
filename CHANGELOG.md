@@ -73,5 +73,8 @@ Users not associated to forums get an HttpResponseForbidden when trying to reach
 Migrated forum and message models
 
 Dec 8th: (Alex)
+Merged events-shifts, adding-forums, and event-calendar branches into main.
 Added restriction from cancelling/signing up for a shift whose start time already passed.
-Added a website icon in layout.html
+Added a website icon in layout.html.
+Added link to forum within event page for everyone and volunteers' "my history" page (along with small UI fixes for forum links visible to organizers in their "My Events" page).
+Added a restriction from creating events before today's date or creating shifts outside of the event date window for organizers.

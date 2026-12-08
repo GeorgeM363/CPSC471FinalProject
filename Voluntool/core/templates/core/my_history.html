@@ -8,6 +8,8 @@
         <div class="post">
             <p><a href="{% url 'core:event_detail' row.shift.event.event_id %}">{{ row.shift.event.title }}</a></p>
             <p>{{ row.shift.start_time }} to {{ row.shift.end_time }}</p>
+            <p>Hosted by {{ row.shift.event.creator.company_name }}</p>
+            <p><a href="{% url 'forums:page' row.shift.event.event_id %}">Go to Event Forum</a></p>
             <p>Status: <b>{{ row.status }}</b></p>
         </div>
     {% empty %}
