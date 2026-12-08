@@ -56,3 +56,9 @@ Dec 6th:
 Users can now only view forums of events they signed up for, organizers can only view forums of events they created.
 
 Added link in every forum for its associated event page.
+
+Dec 7th:
+(George)
+Users not associated to forums get an HttpResponseForbidden when trying to reach the pages link
+
+Migrated forum and message models
