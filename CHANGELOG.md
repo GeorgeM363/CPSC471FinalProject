@@ -79,3 +79,4 @@ Added a website icon in layout.html.
 Added link to forum within event page for everyone and volunteers' "my history" page (along with small UI fixes for forum links visible to organizers in their "My Events" page).
 Added a restriction from creating events before today's date or creating shifts outside of the event date window for organizers.
 Added a restriction from adding shifts when the event window has passed for organizers.
+Changed colour scheme in UI to match the logo.

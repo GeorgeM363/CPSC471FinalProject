@@ -6,17 +6,17 @@
 
 body {
     min-height: 100vh;
-    background-color: black;
-    color: whitesmoke;
-    font-size: 3rem;
+    background-color: #faf7f0;
+    color: #1f2937;
+    font-size: 1rem;
     font-family: 'poppins', sans-serif;
 }
 
 nav {
-    padding: 1rem;
-    background-color: #44B78B;
+    padding: 0.75rem 1.25rem;
+    background-color: #007a3f;
     color: white;
-    font-size: 2.5rem;
+    font-size: 1.15rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -26,7 +26,11 @@ nav {
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.25rem;
+}
+
+nav a {
+    color: white;
 }
 
 main {
@@ -41,7 +45,8 @@ section {
 
 h1,
 h2 {
-    font-size: 2.5rem;
+    font-size: 2rem;
+    color: #007a3f;
 }
 
 p {
@@ -50,7 +55,7 @@ p {
 
 a {
     text-decoration: none;
-    color: #81dbb8;
+    color: #007a3f;
 }
 
 a:hover {
@@ -86,6 +91,9 @@ a:hover {
     padding: 0.5rem;
     border-radius: 10px;
     width: 125px;
+    background-color: #007a3f;
+    color: white;
+    border: none;
 }
 
 .helptext {
@@ -108,7 +116,7 @@ a:hover {
 
 /* Voluntool logo on homepage*/
 .logo {
-    width: 100px;
+    width: 55px;
     height: auto;
 }
 
@@ -119,7 +127,8 @@ a:hover {
     width: 400px;
     height: 600px;
     margin-top: 1rem;
-    border: 1px solid #44B78B;
+    background-color: #ffffff;
+    border: 1px solid #007a3f;
 }
 
 .message {
@@ -127,7 +136,7 @@ a:hover {
 }
 
 .timestamp {
-    color: #9ca3af;
+    color: #6b7280;
     font-size: 0.8rem;
     margin-left: 0.5rem;
 }
@@ -153,4 +162,7 @@ a:hover {
 .send-button {
     font-size: 1rem;
     padding: 0.25rem 0.75rem;
+    background-color: #007a3f;
+    color: white;
+    border: none;
 }
