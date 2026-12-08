@@ -71,3 +71,7 @@ Dec 7th:
 Users not associated to forums get an HttpResponseForbidden when trying to reach the pages link
 
 Migrated forum and message models
+
+Dec 8th: (Alex)
+Added restriction from cancelling/signing up for a shift whose start time already passed.
+Added a website icon in layout.html

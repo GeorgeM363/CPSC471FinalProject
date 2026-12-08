@@ -20,15 +20,23 @@
         <!-- volunteers can sign up, or cancel if they already signed up -->
         {% if volunteer %}
             {% if shift.shift_id in picked %}
-                <form method="post" action="{% url 'core:drop_shift' event.event_id shift.shift_id %}">
-                    {% csrf_token %}
-                    <button type="submit">Cancel</button>
-                </form>
+                {% if shift.start_time > now %}
+                    <form method="post" action="{% url 'core:drop_shift' event.event_id shift.shift_id %}">
+                        {% csrf_token %}
+                        <button type="submit">Cancel</button>
+                    </form>
+                {% else %}
+                    <span style="font-size: 12px">Shift already started/passed</span>
+                {% endif %}
             {% else %}
-                <form method="post" action="{% url 'core:pick_shift' event.event_id shift.shift_id %}">
-                    {% csrf_token %}
-                     <button type="submit">Sign Up</button>
-                </form>
+                {% if shift.start_time > now %}
+                    <form method="post" action="{% url 'core:pick_shift' event.event_id shift.shift_id %}">
+                        {% csrf_token %}
+                         <button type="submit">Sign Up</button>
+                    </form>
+                {% else %}
+                    <span style="font-size: 12px">Shift already started/passed</span>
+                {% endif %}
             {% endif %}
         {% endif %}
    </div>

@@ -107,6 +107,7 @@ def event_detail(request, event_id):
         'volunteer': volunteer,
         'picked':picked,
         'shift_form':ShiftForm(),
+        'now': timezone.now(), # feed html time so it knows to display the cancel shift button or not
     })
 
 
