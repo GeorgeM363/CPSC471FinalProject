@@ -108,6 +108,7 @@ def event_detail(request, event_id):
         'picked':picked,
         'shift_form':ShiftForm(event=event),
         'now': timezone.now(), # feed html time so it knows to display the cancel shift button or not
+        'today': timezone.now().date() # feed html today's date to restrict organizer from creating more shifts if the event was before today
     })
 
 
