@@ -15,6 +15,9 @@ class User(models.Model):
     @property
     def is_volunteer(self):
         return hasattr(self, "volunteer")
+    @property
+    def get_id(self):
+        return self.user_id
 class Volunteer(models.Model):
     #OneToOneField method adds _id suffix to user
     user = models.OneToOneField(

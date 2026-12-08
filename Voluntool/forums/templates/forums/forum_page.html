@@ -10,11 +10,13 @@
         <h1>{{ forum.event.title }}</h1>
     </section>
 
+    <h2><a href="{% url 'core:event_detail' forum.event.event_id %}">Go to Event Page</a></h2>
+
     <!-- Toggle the permission, only accessible to the owner -->
     {% if is_owner %}
         <form method="post" action="{% url 'forums:toggle' forum.pk %}">
             {% csrf_token %}
-            <p>Currently: {{ forum.get_permissions_display }}</p>
+            <p>Current permissions: {{ forum.get_permissions_display }}</p>
             <button type="submit">
             {% if forum.permissions == "everyone" %}
                 Restrict to organizers only

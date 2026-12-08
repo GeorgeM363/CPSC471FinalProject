@@ -27,6 +27,9 @@
             <a href="{% url 'forums:list' %}">Forums</a> |
             <a href="{% url 'event_calendar:calendar' %}">Calendar</a>|
             <a href="{% url 'core:event_list' %}">Events</a> 
+            <!-- role specific links (is_organizer/is_volunteer come from users/context_processors.py) -->
+            {% if is_organizer %} | <a href="{% url 'core:my_events' %}">My Events</a>{% endif %}
+            {% if is_volunteer %} | <a href="{% url 'core:my_history' %}">My History</a>{% endif %}
         </div>
 
 

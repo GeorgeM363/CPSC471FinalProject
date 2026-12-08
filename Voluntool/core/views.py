@@ -10,7 +10,7 @@ from forums.models import Forum, Message
 from forums.forms import MessageForm
 
 
-from .models import Organizer, Volunteer, Event, ManagesEvent, Shift, Picks, User
+from .models import Organizer, Volunteer, Event, ManagesEvent, Shift, Picks, User, AttendanceRecord
 from .forms import EventForm, ShiftForm
 
 
@@ -38,7 +38,7 @@ def event_list(request):
             if shift:
                 my_shifts.append(shift)
 
-    return render(request, 'core/event_list.html', {'events': events, 'my_shifts': my_shifts})
+    return render(request, 'core/event_list.html', {'events': events, 'my_shifts': my_shifts, 'my_shift_titles': {shift.event.title for shift in my_shifts}})
 
 
 # organizer makes a new event
@@ -181,3 +181,93 @@ def message_send(request, pk):
         print("REQUEST WAS NOT POST")
         
     return redirect("forums:page", pk=pk)
+
+# organizer's page with their own events
+@login_required
+def my_events(request):
+    organizer = get_organizer(request)
+    if not organizer:
+        return redirect('core:event_list')  # only organizers have this page
+    # for each event, count the shifts and how many sign ups it has so far
+    event_rows = []
+    for e in Event.objects.filter(creator=organizer).order_by('start_date'):
+        event_rows.append({
+            'event': e,
+            'shift_count': Shift.objects.filter(event=e).count(),
+            'signups': Picks.objects.filter(event_id=e.event_id).count(),
+        })
+
+    return render(request, 'core/my_events.html', {'event_rows': event_rows})
+# organizer sees who signed up for a shift and marks if they attended
+@login_required
+def shift_attendance(request, event_id, shift_id):
+    event = get_object_or_404(Event, event_id=event_id)
+
+    # only the organizer who made the event can take attendance
+    if event.creator != get_organizer(request):
+        return redirect('core:event_detail', event_id=event_id)
+
+    shift = get_object_or_404(Shift, shift_id=shift_id, event=event)
+
+    # everyone who picked this shift, plus their status if it's already been marked
+    rows = []
+    for pick in Picks.objects.filter(event_id=event_id, shift_id=shift_id).select_related('volunteer__user'):
+        record = AttendanceRecord.objects.filter(
+            volunteer=pick.volunteer, event_id=event_id, shift_id=shift_id
+        ).first()
+        rows.append({
+            'volunteer': pick.volunteer,
+            'status': record.status if record else 'not marked',
+        })
+
+    return render(request, 'core/shift_attendance.html', {'event': event, 'shift': shift, 'rows': rows})
+
+
+# saves attended/did not attend for one volunteer
+@login_required
+def mark_attendance(request, event_id, shift_id, volunteer_id):
+    event = get_object_or_404(Event, event_id=event_id)
+
+    if event.creator == get_organizer(request) and request.method == 'POST':
+        status = request.POST.get('status')
+
+        # only mark them if they actually signed up for this shift
+        signed_up = Picks.objects.filter(
+            volunteer_id=volunteer_id, event_id=event_id, shift_id=shift_id
+        ).exists()
+
+        # these are the only two values the Status ENUM in ATTENDANCE_RECORD allows
+        if status in ('attended', 'did not attend') and signed_up:
+            # calls the MarkAttendance stored procedure in MySQL
+            with connection.cursor() as cursor:
+                cursor.callproc('MarkAttendance', [volunteer_id, shift_id, event_id, status])
+
+    return redirect('core:shift_attendance', event_id=event_id, shift_id=shift_id)
+
+
+#volunteers past shifts and whether they attended
+@login_required
+def my_history(request):
+    volunteer = get_volunteer(request)
+    if not volunteer:
+        return redirect('core:event_list')  #only volunteers have a history
+    now = timezone.now()
+    rows = []
+    for pick in Picks.objects.filter(volunteer=volunteer):
+        # only shifts that already ended count as history
+        shift = Shift.objects.select_related('event').filter(
+            shift_id=pick.shift_id, event_id=pick.event_id, end_time__lt=now
+        ).first()
+
+        if shift:
+            record = AttendanceRecord.objects.filter(
+                volunteer=volunteer, shift_id=pick.shift_id, event_id=pick.event_id
+            ).first()
+            rows.append({
+                'shift': shift,
+                'status': record.status if record else 'not marked',
+            })
+
+    # most recent shifts at the top
+    rows.sort(key=lambda r: r['shift'].start_time, reverse=True)
+    return render(request, 'core/my_history.html', {'rows': rows})

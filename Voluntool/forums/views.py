@@ -3,17 +3,36 @@ from django.http import HttpResponseForbidden
 from django.db import transaction
 from django.utils import timezone
 from django.shortcuts import redirect, render, get_object_or_404
-from core.models import Organizer, Forum, User as CoreUser
+from core.models import Organizer, Volunteer, Forum, User as CoreUser, Picks, Event
 from .forms import ForumForm, MessageForm
 from .models import Forum, Message
 
 
 
+@login_required
 def forums_list(request):
-    # Gets all post instances, sorts in decending order by date posted
-    forums = Forum.objects.all()
-    # forums needs to be a dictionary
-    return render(request, 'forums/forums_list.html', { 'forums': forums})
+    is_org = Organizer.objects.filter(user_id=request.user.id).exists()
+    is_vol = Volunteer.objects.filter(user_id=request.user.id).exists()
+
+    if is_vol:
+        event_ids = Picks.objects.filter(
+            volunteer_id=request.user.id
+        ).values_list("event_id", flat=True)
+        forums = Forum.objects.filter(pk__in=event_ids)
+    elif is_org:
+        forums = Forum.objects.filter(creator_id=request.user.id)
+    else:
+        forums = Forum.objects.none()
+
+    forums = list(forums.select_related("creator__user"))
+    events = Event.objects.in_bulk([f.pk for f in forums])   # one query, {id: Event}
+    labels = {"everyone": "Everyone", "organizers": "Organizers only"}
+
+    for f in forums:
+        f.event = events.get(f.pk)                            # what {{ forum.event.title }} reads
+        f.get_permissions_display = labels.get(f.permissions, f.permissions)
+
+    return render(request, "forums/forums_list.html", {"forums": forums})
 
 @login_required
 def forums_page(request, pk):

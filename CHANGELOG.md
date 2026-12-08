@@ -50,3 +50,15 @@ Added forum creating during event creation, uses same ID number to associate the
 Added forum_page where different users can chat to each other,
 Added Message class to forums, saved with sender_id and timestamp.
 Added permissions toggling for owners in their forums
+
+Dec 6th:
+(George)
+Users can now only view forums of events they signed up for, organizers can only view forums of events they created.
+
+Added link in every forum for its associated event page.
+
+Dec 7th: (Saarim)
+Added My Events page for organizers that lists their events with the number of shifts and sign ups, plus a link to each event's forum.
+Added attendance page for each shift. The organizer who made the event clicks Present/Absent for each volunteer who signed up, which calls the MarkAttendance stored procedure and saves 'attended' or 'did not attend' (ATTENDANCE_RECORD).
+Added My History page for volunteers that shows their past shifts and their attendance status.
+Added My Events (organizers) and My History (volunteers) links to the navbar.
