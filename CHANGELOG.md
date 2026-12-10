@@ -86,3 +86,5 @@ Dec 9th:
 
 Added forum deletion
 Removed outdated forum creation
+
+Dec 9th: (Caleb) Updated the repository README.md file with introduction and setup instructions.
