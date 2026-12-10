@@ -26,7 +26,7 @@ Created RoleSignUpForm to register users based on different roles. Once they reg
 Users log in just using a username and password (username is not saved to the MySQL DB, only Django's default auth_user table)
 Added log out button to navbar.
 
-Dece 3rd: (George)
+Dec 3rd: (George)
 Created button in posts_list page that links to a default post_create page. Only available to organizers that are logged in.
 Added checks in users/views.py to check for duplicate usernames and emails during registration
 
@@ -45,7 +45,6 @@ Added MarkAttendance stored procedure through core migration 0003. It updates a 
 
 Dec 5th:
 (George)
-
 Added forum creating during event creation, uses same ID number to associate them together
 Added forum_page where different users can chat to each other,
 Added Message class to forums, saved with sender_id and timestamp.
@@ -66,6 +65,7 @@ Added My Events page for organizers that lists their events with the number of s
 Added attendance page for each shift. The organizer who made the event clicks Present/Absent for each volunteer who signed up, which calls the MarkAttendance stored procedure and saves 'attended' or 'did not attend' (ATTENDANCE_RECORD).
 Added My History page for volunteers that shows their past shifts and their attendance status.
 Added My Events (organizers) and My History (volunteers) links to the navbar.
+
 Dec 7th:
 (George)
 Users not associated to forums get an HttpResponseForbidden when trying to reach the pages link
@@ -80,3 +80,9 @@ Added link to forum within event page for everyone and volunteers' "my history" 
 Added a restriction from creating events before today's date or creating shifts outside of the event date window for organizers.
 Added a restriction from adding shifts when the event window has passed for organizers.
 Changed colour scheme in UI to match the logo.
+
+Dec 9th:
+(George)
+
+Added forum deletion
+Removed outdated forum creation

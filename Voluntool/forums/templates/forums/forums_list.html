@@ -5,17 +5,6 @@
 {% endblock %}
 
 {% block content %}
-    <!-- Button to create new forums, only available to organizers
-    {% if user.is_authenticated and is_organizer %}
-        <div>
-            <a href="{% url 'forums:create' %}" >
-                <button type="submit">
-                    Create New Forum
-                </button>
-            </a>
-        </div>
-    {% endif %}
-    -->
 
     <section>
         <h1>Forums</h1>
@@ -30,6 +19,7 @@
                 <p>Created by: {{ forum.creator.user.first_name }} {{ forum.creator.user.last_name }}</p>
                 <p>Who can post: {{ forum.get_permissions_display }}</p>
             </article>
+        <!-- Displays if users forum list is empty -->
         {% empty %}
             {% if user.is_authenticated and is_volunteer %} 
                 <p>You aren't a part of any forums yet.</p>

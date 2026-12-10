@@ -8,12 +8,13 @@ from .forms import ForumForm, MessageForm
 from .models import Forum, Message
 
 
-
 @login_required
 def forums_list(request):
     is_org = Organizer.objects.filter(user_id=request.user.id).exists()
     is_vol = Volunteer.objects.filter(user_id=request.user.id).exists()
 
+    # If user is a volunteer then only show forums for events they're signed up for
+    # If user is an organizer then shows all forums for events they've created
     if is_vol:
         event_ids = Picks.objects.filter(
             volunteer_id=request.user.id
@@ -24,12 +25,14 @@ def forums_list(request):
     else:
         forums = Forum.objects.none()
 
+
     forums = list(forums.select_related("creator__user"))
-    events = Event.objects.in_bulk([f.pk for f in forums])   # one query, {id: Event}
+    events = Event.objects.in_bulk([f.pk for f in forums]) 
     labels = {"everyone": "Everyone", "organizers": "Organizers only"}
 
+    # What {{ forum.event.title }} reads
     for f in forums:
-        f.event = events.get(f.pk)                            # what {{ forum.event.title }} reads
+        f.event = events.get(f.pk)                            
         f.get_permissions_display = labels.get(f.permissions, f.permissions)
 
     return render(request, "forums/forums_list.html", {"forums": forums})
@@ -58,15 +61,15 @@ def forums_page(request, pk):
 
     # True if everyone may post, or if the user is an organizer
     can_post = forum.permissions == Forum.Permissions.EVERYONE or is_org
+    
     # True if user is the owner of the forum
-
-
-
     is_owner = is_org and forum.creator_id == request.user.id
     if request.method == "POST":
         if not can_post:
             return HttpResponseForbidden("Only organizers can post in this forum.")
         form = MessageForm(request.POST)
+
+        # Saves message, then refreshes to display updates chat area
         if form.is_valid():
             msg = form.save(commit=False)
             msg.forum = forum
@@ -81,41 +84,32 @@ def forums_page(request, pk):
         "forum": forum,
         "chat": chat,
         "form": form,
-        "can_post": can_post,    # passed to the template here
+        "can_post": can_post,   
         "is_owner": is_owner,
     })
 
 @login_required
-def forums_create(request):
+def forum_delete(request, pk):
+    forum = get_object_or_404(Forum, pk=pk)
     organizer = Organizer.objects.filter(user_id=request.user.id).first()
-    # Checks if user is an organizer
-    if organizer is None:
-        return HttpResponseForbidden("Only organizers can create forums.")
+    
+    # Ensures that only the creator of the forum can change delete it
+    if organizer is None or forum.creator != organizer:
+        return HttpResponseForbidden("Only the forum owner can delete this forum.")
 
-    # Checks if HTTP request was a form submission
-    if request.method == "POST":
-        form = ForumForm(request.POST)
-        if form.is_valid():
-            forum = form.save(commit=False)
-            forum.creator = organizer
-            forum.save()
-            return redirect("forums:list")
-    else:
-        form = ForumForm()
-    return render(request, "forums/forums_create.html", {"form": form})
-
-from django.views.decorators.http import require_POST
+    forum.delete()
+    return redirect("forums:list")
 
 @login_required
-@require_POST
 def forum_toggle_permissions(request, pk):
     forum = get_object_or_404(Forum, pk=pk)
     organizer = Organizer.objects.filter(user_id=request.user.id).first()
 
-    # Only the organizer who created this forum may change it
-    if organizer is None or forum.creator_id != organizer.pk:
-        return HttpResponseForbidden("Only the forum's organizer can change permissions.")
+    # Ensures that only the creator of the forum can change permission settings
+    if organizer is None or forum.creator != organizer:
+        return HttpResponseForbidden("Only the forum owner can delete this forum.")
 
+    # Flips the permissions then saves
     if forum.permissions == Forum.Permissions.EVERYONE:
         forum.permissions = Forum.Permissions.ORGANIZERS
     else:

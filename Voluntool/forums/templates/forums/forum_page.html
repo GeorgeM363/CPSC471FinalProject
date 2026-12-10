@@ -25,8 +25,17 @@
             {% endif %}
             </button>
         </form>
+
+        <!-- Deletes the forum, popup appears after clicking button to confirm -->
+        <form method="post" action="{% url 'forums:delete' forum.pk %}"
+            onsubmit="return confirm('Delete this forum? This cannot be undone.');">
+            {% csrf_token %}
+            <button type="submit">Delete forum</button>
+        </form>
+
     {% endif %}
 
+    <!-- Displays all messages -->
     <div class="chat">
         <div class="message-list">
             {% for m in chat %}
@@ -42,6 +51,7 @@
             {% endfor %}
         </div>
 
+        <!-- Checks if user has permission to post in the forum -->
         {% if can_post %}
             <form class="input-container" method="post">
                 {% csrf_token %}
